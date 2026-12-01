@@ -1,0 +1,139 @@
+# this is unpolished, and did get help from an agent
+
+from tkinter import *
+import math
+
+window = Tk()
+window.title("Calculator")
+window.configure(bg = "#FCF5EF")
+
+expr = ""  # Global expression string
+
+def interpret():
+    global expr
+    try:
+        # Replace custom operators with Python equivalents
+        formattedExpr = expr.replace("×", "*").replace("÷", "/").replace("^", "**").replace("Mod", "%")
+    except:
+        visor.configure(text = "Error")
+        return
+    
+    try:
+        if "√" in formattedExpr:
+            num = float(formattedExpr.replace("√", ""))
+            result = math.sqrt(num)
+        elif "GCD" in formattedExpr:
+            nums = formattedExpr.split("GCD")
+            result = math.gcd(int(nums[0]), int(nums[1]))
+        elif "!" in formattedExpr:
+            num = int(formattedExpr.replace("!", ""))
+            result = math.factorial(num)
+        elif "Log" in formattedExpr:
+            num = float(formattedExpr.replace("Log", ""))
+            result = math.log(num)
+        elif "Hyp" in formattedExpr:
+            nums = formattedExpr.replace("Hyp", "").split(",")
+            result = math.hypot(float(nums[0]), float(nums[1]))
+        elif "π" in formattedExpr:
+            result = math.pi
+        else:
+            result = eval(formattedExpr)
+        
+        expr = str(result)
+        visor.configure(text = expr)
+        
+    except Exception as e:
+        visor.configure(text = "Error")
+        
+def press(key):
+    if key == "clr":
+        global expr
+        expr = ""
+        visor.configure(text = expr)
+        return
+    
+    if key == "=":
+        interpret()
+        return
+    
+    expr += str(key)
+    visor.configure(text = expr)
+    
+
+
+def assign(buttonName, does):
+        # allow an optional parent frame so buttons can be grouped into rows
+        def _maker(parent=None):
+                parent = parent or window
+                return Button(parent,
+                                          text = f"{buttonName}",
+                                          width = "4",
+                                          font = ("poppins",
+                                                          20),
+                                          fg = "#FCF5EF",
+                                          bg = "#4A3F35",
+                                          command = does)
+        return _maker
+
+visor = Label(width = "100",
+              height = f"{int(1.5)}",
+              font = ("poppins",
+                      20),
+              anchor = "w",
+              fg = "#FCF5EF",
+              bg = "#4A3F35")
+
+visor.pack()
+
+row1 = Frame(window, bg = "#FCF5EF")
+row2 = Frame(window, bg = "#FCF5EF")
+row3 = Frame(window, bg = "#FCF5EF")
+row4 = Frame(window, bg = "#FCF5EF")
+row5 = Frame(window, bg = "#FCF5EF")
+row6 = Frame(window, bg = "#FCF5EF")
+row7 = Frame(window, bg = "#FCF5EF")
+row8 = Frame(window, bg = "#FCF5EF")
+
+row1.pack(pady = 6)
+row2.pack(pady = 6)
+row3.pack(pady = 6)
+row4.pack(pady = 6)
+row5.pack(pady = 6)
+row6.pack(pady = 6)
+row7.pack(pady = 6)
+row8.pack(pady = 6)
+
+assign("1", lambda: press(1))(row1).pack(side = "left", padx = 5)
+assign("2", lambda: press(2))(row1).pack(side = "left", padx = 5)
+assign("3", lambda: press(3))(row1).pack(side = "left", padx = 5)
+
+assign("4", lambda: press(4))(row2).pack(side = "left", padx = 5)
+assign("5", lambda: press(5))(row2).pack(side = "left", padx = 5)
+assign("6", lambda: press(6))(row2).pack(side = "left", padx = 5)
+
+assign("7", lambda: press(7))(row3).pack(side = "left", padx = 5)
+assign("8", lambda: press(8))(row3).pack(side = "left", padx = 5)
+assign("9", lambda: press(9))(row3).pack(side = "left", padx = 5)
+
+assign("Clr", lambda: press("clr"))(row4).pack(side = "left", padx = 5)
+assign("0", lambda: press(0))(row4).pack(side = "left", padx = 5)
+assign("=", lambda: press("="))(row4).pack(side = "left", padx = 5)
+
+assign("+", lambda: press("+"))(row5).pack(side = "left", padx = 5)
+assign("-", lambda: press("-"))(row5).pack(side = "left", padx = 5)
+assign("×", lambda: press("×"))(row5).pack(side = "left", padx = 5)
+
+assign("÷", lambda: press("÷"))(row6).pack(side = "left", padx = 5)
+assign("√", lambda: press("√"))(row6).pack(side = "left", padx = 5)
+assign("^", lambda: press("^"))(row6).pack(side = "left", padx = 5)
+
+assign("Mod", lambda: press("Mod"))(row7).pack(side = "left", padx = 5)
+assign("GCD", lambda: press("GCD"))(row7).pack(side = "left", padx = 5)
+assign("!", lambda: press("!"))(row7).pack(side = "left", padx = 5)
+
+assign("Log", lambda: press("Log"))(row8).pack(side = "left", padx = 5)
+assign("Hyp", lambda: press("Hyp"))(row8).pack(side = "left", padx = 5)
+assign("π", lambda: press("π"))(row8).pack(side = "left", padx = 5)
+
+window.geometry('310x550')
+window.mainloop()
